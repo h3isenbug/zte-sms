@@ -122,4 +122,36 @@ python3 -m build
 python3 -m twine check --strict dist/*
 ```
 
+## Publishing to PyPI
+
+Pull requests to `master` and pushes to `master` run checks only. Pushing a tag like `v0.1.0` publishes the tested wheel and source distribution when the tag matches the version in `pyproject.toml`.
+
+### One-time setup
+
+1. In GitHub, create the [`pypi` environment](https://github.com/h3isenbug/zte-sms/settings/environments). Restrict deployments to tags matching `v*`. Consider requiring a reviewer for releases.
+2. Register a [pending Trusted Publisher](https://pypi.org/manage/account/publishing/) for the first release. If you already manage the project on PyPI, use its Publishing settings instead. No API token is needed.
+
+| PyPI field | Value |
+| --- | --- |
+| Project name | `zte-sms` |
+| Owner | `h3isenbug` |
+| Repository name | `zte-sms` |
+| Workflow filename | `publish.yml` |
+| Environment | `pypi` |
+
+### Release
+
+After the version change and workflow are on `master`, tag the tested commit. Use a new version for each release.
+
+```bash
+git switch master
+git pull --ff-only origin master
+git tag -a v0.1.0 -m "Release 0.1.0"
+git push origin refs/tags/v0.1.0
+```
+
+Follow the [workflow run](https://github.com/h3isenbug/zte-sms/actions/workflows/publish.yml) and approve the deployment if required.
+
+## Acknowledgments
+
 The [zte-sms JavaScript library](https://github.com/sebenik/zte-sms/blob/master/modem.js) informed the session, status, and bulk operations.
