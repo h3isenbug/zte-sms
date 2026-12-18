@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=66.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zte-sms"
+version = "0.1.0"
+description = "Read, send, and manage SMS messages on a ZTE MF79U modem"
+readme = "README.md"
+authors = [{name = "Hamidreza Kalantari"}]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.28,<3"]
+keywords = ["zte", "mf79u", "sms", "modem"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Communications :: Telephony",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+dev = ["build>=1.2", "ruff>=0.9", "twine>=6"]
+
+[tool.setuptools]
+packages = ["zte_sms"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+zte_sms = ["py.typed"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF"]
